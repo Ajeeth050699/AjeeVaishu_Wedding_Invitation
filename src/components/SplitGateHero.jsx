@@ -2,8 +2,9 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDown, CalendarDays, MapPin } from 'lucide-react';
-import { ASSETS, COUPLE } from '../data/weddingData';
+import { ASSETS } from '../data/weddingData';
 import { AnimatedDownloadButton } from './AnimatedDownloadButton';
+import { useLang } from '../context/LangContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -13,6 +14,7 @@ gsap.registerPlugin(ScrollTrigger);
 // smoothly revealing the next section rising straight out from the center between them —
 // with a clean Download Invitation Card button (no card preview image at the start).
 export function SplitGateHero({ onDownloadCard, onSaveCalendar }) {
+  const { t } = useLang();
   const wrapRef = useRef(null);
 
   useEffect(() => {
@@ -99,45 +101,42 @@ export function SplitGateHero({ onDownloadCard, onSaveCalendar }) {
 
         <div className="gate-center-content">
           <div className="gate-eyebrow">
-            <span /> Wedding Invitation <span />
+            <span /> {t.gate.eyebrow} <span />
           </div>
           <div className="gate-seal">A♡V</div>
           <h1 className="gate-names">
             <span className="gate-groom-row">
-              <span>{COUPLE.groomDisplay}</span>
-              <em className="gate-alias">{COUPLE.groomAlias}</em>
+              <span>{t.couple.groomDisplay}</span>
+              <em className="gate-alias">{t.couple.groomAlias}</em>
             </span>
             <em className="gate-amp">&amp;</em>
-            <span className="gate-bride-name">{COUPLE.bride}</span>
+            <span className="gate-bride-name">{t.couple.brideFull}</span>
           </h1>
 
-          <p className="gate-line">
-            With the blessings of our families, we warmly invite you to our Betrothal &amp;
-            Wedding celebrations.
-          </p>
+          <p className="gate-line">{t.gate.line}</p>
 
           <div className="gate-dates">
             <div>
-              <small>Betrothal · Night</small>
-              <strong>10 Feb 2027</strong>
-              <span>6:30 PM – 8:00 PM</span>
+              <small>{t.gate.betrothalLabel}</small>
+              <strong>{t.gate.betrothalDate}</strong>
+              <span>{t.gate.betrothalTime}</span>
             </div>
             <b aria-hidden="true" />
             <div>
-              <small>Wedding · Morning</small>
-              <strong>11 Feb 2027</strong>
-              <span>7:35 AM – 8:30 AM</span>
+              <small>{t.gate.weddingLabel}</small>
+              <strong>{t.gate.weddingDate}</strong>
+              <span>{t.gate.weddingTime}</span>
             </div>
           </div>
 
           <div className="gate-venue">
-            <MapPin size={14} /> {COUPLE.venue}, {COUPLE.venueAddress}
+            <MapPin size={14} /> {t.couple.venue}, {t.couple.venueAddress}
           </div>
 
           <div className="gate-center-actions">
             <AnimatedDownloadButton onClick={onDownloadCard} />
             <button type="button" className="outline-button" onClick={onSaveCalendar}>
-              <CalendarDays size={15} /> Save Dates
+              <CalendarDays size={15} /> {t.gate.saveDates}
             </button>
           </div>
         </div>
@@ -148,8 +147,8 @@ export function SplitGateHero({ onDownloadCard, onSaveCalendar }) {
         <img src={ASSETS.gateGroom} alt="" fetchPriority="high" />
         <div className="gate-panel-tint tint-left" />
         <div className="gate-name-tag tag-left">
-          <small>The Groom</small>
-          <strong>R. Ajeeth</strong>
+          <small>{t.gate.theGroom}</small>
+          <strong>{t.couple.groomDisplay}</strong>
         </div>
       </div>
 
@@ -158,8 +157,8 @@ export function SplitGateHero({ onDownloadCard, onSaveCalendar }) {
         <img src={ASSETS.gateBride} alt="" fetchPriority="high" />
         <div className="gate-panel-tint tint-right" />
         <div className="gate-name-tag tag-right">
-          <small>The Bride</small>
-          <strong>Dr. R. Vaishnavi</strong>
+          <small>{t.gate.theBride}</small>
+          <strong>{t.couple.brideFull}</strong>
         </div>
       </div>
 
@@ -169,9 +168,9 @@ export function SplitGateHero({ onDownloadCard, onSaveCalendar }) {
       {/* Opening Scroll Cue (sits cleanly over the joined couple gate before scrolling) */}
       <div className="gate-intro-cue">
         <div className="gate-intro-badge">A♡V</div>
-        <p className="gate-intro-sub">Together Forever · 10 &amp; 11 Feb 2027</p>
+        <p className="gate-intro-sub">{t.gate.togetherSub}</p>
         <div className="gate-scroll-pill">
-          <span>Scroll to open gate</span>
+          <span>{t.gate.scrollCue}</span>
           <ArrowDown size={14} />
         </div>
       </div>

@@ -2,13 +2,15 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Sun, Clock3, MapPin, Sparkles, CalendarDays } from 'lucide-react';
-import { ASSETS, COUPLE } from '../data/weddingData';
+import { ASSETS } from '../data/weddingData';
+import { useLang } from '../context/LangContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
 // Light-Mode Royal Palace Marriage Section (7:35 AM – 8:30 AM)
 // Sunlit sandstone, ivory cream, antique gold, multi-layer palace parallax!
 export function LightPalaceMarriage({ onSaveCalendar }) {
+  const { t } = useLang();
   const ref = useRef(null);
 
   useEffect(() => {
@@ -88,15 +90,12 @@ export function LightPalaceMarriage({ onSaveCalendar }) {
       <div className="palace-inner">
         <div className="palace-heading reveal">
           <div className="palace-pill">
-            <Sun size={13} /> Morning · Sacred Kovil Ceremony
+            <Sun size={13} /> {t.marriage.pill}
           </div>
           <h2 className="palace-title">
-            The Sacred Temple <em>Marriage</em>
+            {t.marriage.titleStart} <em>{t.marriage.titleEm}</em>
           </h2>
-          <p className="palace-sub">
-            At the divine Sri Ninranarayana Perumal Temple, morning sunbeams illuminate carved
-            stone pillars as sacred vows unite two souls forever.
-          </p>
+          <p className="palace-sub">{t.marriage.sub}</p>
         </div>
 
         <div className="palace-stage">
@@ -107,7 +106,7 @@ export function LightPalaceMarriage({ onSaveCalendar }) {
                 alt="Traditional Tamil wedding vows inside the palace mandapam"
                 loading="lazy"
               />
-              <span className="palace-chip">Sacred Muhurtham · 3D Scene</span>
+              <span className="palace-chip">{t.marriage.chip}</span>
             </div>
             <div className="marriage-float-lamps" aria-hidden="true">
               <img src={ASSETS.marriageLamps} alt="" loading="lazy" />
@@ -116,44 +115,39 @@ export function LightPalaceMarriage({ onSaveCalendar }) {
 
           <div className="marriage-card reveal">
             <div className="marriage-date-banner">
-              <small>Thursday Morning</small>
-              <strong>11 FEB 2027</strong>
-              <span>Auspicious Muhurtham</span>
+              <small>{t.marriage.day}</small>
+              <strong>{t.marriage.dateShort}</strong>
+              <span>{t.marriage.muhurtham}</span>
             </div>
 
             <div className="marriage-detail-row">
               <Clock3 size={16} />
               <div>
-                <b>7:35 AM – 8:30 AM IST</b>
-                <small>Please arrive early for the sacred ceremony</small>
+                <b>{t.marriage.time}</b>
+                <small>{t.marriage.arriveNote}</small>
               </div>
             </div>
 
             <div className="marriage-detail-row">
               <MapPin size={16} />
               <div>
-                <b>Sri Ninranarayana Perumal Temple</b>
-                <small>Thiruthangal, Tamil Nadu · Reception &amp; Feast at {COUPLE.venue}</small>
+                <b>{t.couple.temple}</b>
+                <small>
+                  {t.couple.templeLocation} · {t.marriage.feastNote} {t.couple.venue}
+                </small>
               </div>
             </div>
 
             <ul className="marriage-list">
-              <li>
-                <Sparkles size={12} /> Traditional Tamil Muhurtham &amp; Nadaswaram
-              </li>
-              <li>
-                <Sparkles size={12} /> Shower of Fresh Jasmine &amp; Rose Petals
-              </li>
-              <li>
-                <Sparkles size={12} /> Grand South Indian Banana-Leaf Feast
-              </li>
-              <li>
-                <Sparkles size={12} /> Attire: Kanchipuram Silk · Antique Gold · Maroon
-              </li>
+              {t.marriage.highlights.map((h) => (
+                <li key={h}>
+                  <Sparkles size={12} /> {h}
+                </li>
+              ))}
             </ul>
 
             <button type="button" className="gold-button" onClick={onSaveCalendar}>
-              <CalendarDays size={15} /> Save Muhurtham to Calendar
+              <CalendarDays size={15} /> {t.marriage.saveBtn}
             </button>
           </div>
         </div>

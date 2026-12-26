@@ -1,21 +1,24 @@
 import React, { useEffect, useState } from 'react';
 import { Heart, Send, Sparkles, CheckCircle2, MessageCircle } from 'lucide-react';
-import { COUPLE, INITIAL_WISHES } from '../data/weddingData';
+import { COUPLE } from '../data/weddingData';
+import { useLang } from '../context/LangContext';
 
 const STORAGE_KEY = 'royal-dreamscape-wishes-v1';
 const WHATSAPP_NUMBER = '919080113014';
 
 export function WishesRSVP() {
-  const [wishes, setWishes] = useState(() => {
+  const { t } = useLang();
+  const [userWishes, setUserWishes] = useState(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length) return parsed;
+        if (Array.isArray(parsed)) return parsed.filter((w) => w && !String(w.id).startsWith('w-'));
       }
     } catch {}
-    return INITIAL_WISHES;
+    return [];
   });
+  const wishes = [...userWishes, ...t.rsvp.sampleWishes.map((sw, i) => ({ ...sw, id: `sample-${i}` }))];
 
   const [name, setName] = useState('');
   const [attending, setAttending] = useState('Both Ceremonies');
@@ -28,9 +31,9 @@ export function WishesRSVP() {
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(userWishes));
     } catch {}
-  }, [wishes]);
+  }, [userWishes]);
 
   const buildWhatsAppUrl = (entry) => {
     const text = [
@@ -77,7 +80,7 @@ export function WishesRSVP() {
 
     // Show animatic magical loader briefly before launching WhatsApp & adding blessing
     window.setTimeout(() => {
-      setWishes((prev) => [entry, ...prev]);
+      setUserWishes((prev) => [entry, ...prev]);
       setSending(false);
       setName('');
       setMessage('');
@@ -104,14 +107,11 @@ export function WishesRSVP() {
       )}
 
       <div className="events-heading reveal">
-        <div className="eyebrow">RSVP &amp; Guestbook</div>
+        <div className="eyebrow">{t.rsvp.eyebrow}</div>
         <h2 className="display-title">
-          Send your <em>blessings</em>
+          {t.rsvp.titleStart} <em>{t.rsvp.titleEm}</em>
         </h2>
-        <p>
-          Confirm your presence and send your warm wishes straight to our WhatsApp &amp;
-          guestbook.
-        </p>
+        <p>{t.rsvp.sub}</p>
       </div>
 
       <div className="wishes-layout">
@@ -124,42 +124,42 @@ export function WishesRSVP() {
                 <span className="r-ring r2" />
                 <Heart size={24} className="r-heart" />
               </div>
-              <strong>Sealing your blessing with love…</strong>
-              <small>Opening WhatsApp to send your RSVP</small>
+              <strong>{t.rsvp.loadingTitle}</strong>
+              <small>{t.rsvp.loadingSub}</small>
             </div>
           )}
 
           <div className="rsvp-card-head">
             <Heart size={18} />
-            <span>Your RSVP &amp; Wish</span>
+            <span>{t.rsvp.cardTitle}</span>
           </div>
 
           <label className="field">
-            <span>Your Name</span>
+            <span>{t.rsvp.nameLabel}</span>
             <input
               type="text"
               required
               maxLength={60}
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. Karthik & Family"
+              placeholder={t.rsvp.namePlaceholder}
             />
           </label>
 
           <div className="field-row">
             <label className="field">
-              <span>Attending</span>
+              <span>{t.rsvp.attendingLabel}</span>
               <select value={attending} onChange={(e) => setAttending(e.target.value)}>
-                <option value="Both Ceremonies">Both Ceremonies</option>
-                <option value="Betrothal Only">Betrothal (10 Feb)</option>
-                <option value="Wedding Only">Wedding (11 Feb)</option>
-                <option value="Sending Blessings">Sending Blessings from Afar</option>
+                <option value="Both Ceremonies">{t.rsvp.optBoth}</option>
+                <option value="Betrothal Only">{t.rsvp.optBetrothal}</option>
+                <option value="Wedding Only">{t.rsvp.optWedding}</option>
+                <option value="Sending Blessings">{t.rsvp.optBlessings}</option>
               </select>
             </label>
 
             {attending !== 'Sending Blessings' && (
               <label className="field field-small">
-                <span>Guests</span>
+                <span>{t.rsvp.guestsLabel}</span>
                 <select value={guests} onChange={(e) => setGuests(e.target.value)}>
                   {['1', '2', '3', '4', '5+'].map((n) => (
                     <option key={n} value={n}>
@@ -172,26 +172,26 @@ export function WishesRSVP() {
           </div>
 
           <label className="field">
-            <span>Blessing or Message</span>
+            <span>{t.rsvp.msgLabel}</span>
             <textarea
               rows={4}
               required
               maxLength={280}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="Write your heartfelt wishes for Ajeeth & Vaishnavi..."
+              placeholder={t.rsvp.msgPlaceholder}
             />
           </label>
 
           <button type="submit" className="gold-button rsvp-submit" disabled={sending}>
-            <Send size={15} /> Send RSVP to WhatsApp
+            <Send size={15} /> {t.rsvp.submit}
           </button>
 
           {savedNotice && (
             <div className="rsvp-success" role="status">
               <CheckCircle2 size={16} />
               <div className="rsvp-success-body">
-                <span>Blessing added! Ready to send on WhatsApp.</span>
+                <span>{t.rsvp.saved}</span>
                 {lastWaUrl && (
                   <a
                     href={lastWaUrl}
@@ -199,7 +199,7 @@ export function WishesRSVP() {
                     rel="noreferrer"
                     className="rsvp-wa-retry"
                   >
-                    <MessageCircle size={13} /> Open WhatsApp
+                    <MessageCircle size={13} /> {t.rsvp.openWa}
                   </a>
                 )}
               </div>
@@ -211,7 +211,7 @@ export function WishesRSVP() {
           <div className="wishes-wall-head">
             <Sparkles size={15} />
             <span>
-              {wishes.length} Heartfelt {wishes.length === 1 ? 'Wish' : 'Wishes'}
+              {wishes.length} {wishes.length === 1 ? t.rsvp.wishCountSingular : t.rsvp.wishCountPlural}
             </span>
           </div>
           <div className="wishes-list">

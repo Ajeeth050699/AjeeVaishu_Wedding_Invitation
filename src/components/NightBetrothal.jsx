@@ -2,7 +2,8 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Moon, Clock3, MapPin, Sparkles, Download } from 'lucide-react';
-import { ASSETS, COUPLE } from '../data/weddingData';
+import { ASSETS } from '../data/weddingData';
+import { useLang } from '../context/LangContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -14,6 +15,7 @@ gsap.registerPlugin(ScrollTrigger);
 // 3. The joined-hands cinema frame smoothly scales down and glides UPWARD,
 //    revealing all Betrothal night details, portrait & Download button beneath it.
 export function NightBetrothal({ onDownloadCard }) {
+  const { t } = useLang();
   const sectionRef = useRef(null);
 
   useEffect(() => {
@@ -141,7 +143,7 @@ export function NightBetrothal({ onDownloadCard }) {
       {/* ===== Photorealistic 2-Frame Ring-Exchange Cinema Stage ===== */}
       <div className="ring-stage-wrap">
         <div className="ring-stage-cue">
-          <Moon size={13} /> Scroll to witness the ring exchange
+          <Moon size={13} /> {t.betrothal.cue}
         </div>
 
         <div className="ring-cinema-frame">
@@ -182,7 +184,7 @@ export function NightBetrothal({ onDownloadCard }) {
           </div>
         </div>
 
-        <div className="ring-caption">A Promise Sealed Forever · 10 Feb 2027</div>
+        <div className="ring-caption">{t.betrothal.caption}</div>
       </div>
 
       {/* ===== Betrothal Night Details & Portrait (rises cleanly right after hands move up) ===== */}
@@ -190,40 +192,33 @@ export function NightBetrothal({ onDownloadCard }) {
         <div className="night-inner">
           <div className="night-copy">
             <div className="night-pill">
-              <Moon size={13} /> Evening · Night Celebration
+              <Moon size={13} /> {t.betrothal.pill}
             </div>
             <h2 className="night-title">
-              The <em>Betrothal</em>
+              {t.betrothal.titleStart} <em>{t.betrothal.titleEm}</em>
             </h2>
-            <p className="night-lead">
-              Under a starlit palace sky, blush roses, and shimmering brass lamps, two families
-              gather to celebrate our promise.
-            </p>
+            <p className="night-lead">{t.betrothal.lead}</p>
 
             <div className="night-info-card">
               <div className="night-date-row">
-                <strong>10 February 2027</strong>
-                <span>Wednesday</span>
+                <strong>{t.betrothal.date}</strong>
+                <span>{t.betrothal.day}</span>
               </div>
               <div className="night-meta">
-                <Clock3 size={15} /> 6:30 PM – 8:00 PM IST
+                <Clock3 size={15} /> {t.betrothal.time}
               </div>
               <div className="night-meta">
-                <MapPin size={15} /> {COUPLE.venue}, {COUPLE.venueAddress}
+                <MapPin size={15} /> {t.couple.venue}, {t.couple.venueAddress}
               </div>
               <ul className="night-highlights">
-                <li>
-                  <Sparkles size={12} /> Ring Exchange &amp; Family Blessings
-                </li>
-                <li>
-                  <Sparkles size={12} /> Starlit Courtyard Dinner
-                </li>
-                <li>
-                  <Sparkles size={12} /> Attire: Royal Plum · Blush Rose · Gold
-                </li>
+                {t.betrothal.highlights.map((h) => (
+                  <li key={h}>
+                    <Sparkles size={12} /> {h}
+                  </li>
+                ))}
               </ul>
               <button type="button" className="gold-button" onClick={onDownloadCard}>
-                <Download size={15} /> Download Invitation Card
+                <Download size={15} /> {t.dlBtn.label}
               </button>
             </div>
           </div>
@@ -235,7 +230,7 @@ export function NightBetrothal({ onDownloadCard }) {
                 alt="Selvan R. Ajeeth and Dr. R. Vaishnavi betrothal 3D scene"
                 loading="lazy"
               />
-              <span className="night-img-badge">Starlit Evening · 3D Scene</span>
+              <span className="night-img-badge">{t.betrothal.badge}</span>
             </div>
             <div className="night-ring-float" aria-hidden="true">
               <img src={ASSETS.betrothalRings} alt="" loading="lazy" />

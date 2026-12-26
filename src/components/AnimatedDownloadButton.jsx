@@ -1,13 +1,16 @@
 import React, { useState } from 'react';
 import { Check, Sparkles } from 'lucide-react';
+import { useLang } from '../context/LangContext';
 
 // Unique luxury animated Download Invitation Card button:
 // - Sweeping champagne-gold light shimmer across the pill
 // - Subtle expanding pulse halo ring around the button
 // - Animated downward arrow icon gliding continuously into the golden tray bar
 // - Tactile checkmark confirmation state for 2.2s after clicking
-export function AnimatedDownloadButton({ onClick, label = 'Download Invitation Card' }) {
+export function AnimatedDownloadButton({ onClick }) {
+  const { t } = useLang();
   const [downloaded, setDownloaded] = useState(false);
+  const label = t.dlBtn.label;
 
   const handlePress = () => {
     onClick?.();
@@ -52,10 +55,10 @@ export function AnimatedDownloadButton({ onClick, label = 'Download Invitation C
 
         <span className="dl-text-col">
           <span className="dl-main-label">
-            {downloaded ? 'Invitation Saved!' : label}
+            {downloaded ? t.dlBtn.saved : label}
           </span>
           <small className="dl-sub-label">
-            {downloaded ? 'Check your downloads' : 'Official Wedding Card · JPG'}
+            {downloaded ? t.dlBtn.savedSub : t.dlBtn.sub}
           </small>
         </span>
 
@@ -68,7 +71,7 @@ export function AnimatedDownloadButton({ onClick, label = 'Download Invitation C
           <svg viewBox="0 0 20 14" width="14" height="10" fill="none">
             <path d="M2 2l8 8 8-8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          Tap to save on your phone
+          {t.dlBtn.guide}
         </span>
       )}
     </div>

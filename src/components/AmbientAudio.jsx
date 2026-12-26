@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Volume2, VolumeX, SkipForward } from 'lucide-react';
+import { useLang } from '../context/LangContext';
 
 export const AUDIO_TRACKS = [
   { src: '/audio/bg-music-1.mp3', label: 'Song 1' },
@@ -84,7 +85,9 @@ export function BgMusicPlayer({ active, onSetActive, trackIdx, onTrackChange }) 
 }
 
 export function AudioButton({ active, onToggle, trackIdx, onNextTrack, showSkip = false }) {
-  const label = active ? AUDIO_TRACKS[trackIdx].label : 'Music';
+  const { t } = useLang();
+  const trackLabel = trackIdx === 0 ? t.nav.song1 : t.nav.song2;
+  const label = active ? trackLabel : t.nav.music;
   return (
     <div className="audio-control">
       <button

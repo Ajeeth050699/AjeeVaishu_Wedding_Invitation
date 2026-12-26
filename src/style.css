@@ -4386,3 +4386,593 @@ section {
   color: rgba(247, 228, 188, 0.72);
   animation: twinkle 1.6s ease-in-out infinite alternate;
 }
+
+/* ==========================================================
+   Tamil Language Switcher (EN ↔ தமிழ்) & Tamil Typography
+   ========================================================== */
+
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(247, 228, 188, 0.72);
+  background: linear-gradient(130deg, rgba(214, 178, 114, 0.25), rgba(90, 31, 54, 0.35));
+  color: var(--gold-bright);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: transform 0.22s var(--ease-royal), background 0.25s ease, border-color 0.25s ease;
+}
+
+.lang-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(214, 178, 114, 0.32);
+}
+
+.lang-btn-mobile {
+  min-height: 34px;
+  padding: 6px 10px;
+  font-size: 10.5px;
+}
+
+.nav.is-light .lang-btn {
+  background: rgba(90, 31, 54, 0.08);
+  border-color: rgba(90, 31, 54, 0.45);
+  color: var(--palace-maroon);
+}
+
+/* Switch serif & sans typography seamlessly when Tamil is active */
+html[lang='ta'],
+.site-shell.lang-ta {
+  --serif: 'Noto Serif Tamil', 'Cormorant Garamond', Georgia, serif;
+  --display: 'Noto Sans Tamil', 'DM Sans', sans-serif;
+  --sans: 'Noto Sans Tamil', 'DM Sans', system-ui, sans-serif;
+}
+
+html[lang='ta'] .gate-names {
+  font-size: clamp(28px, min(5.4vw, 8.6vh), 64px);
+  line-height: 1.24;
+}
+
+html[lang='ta'] .gate-eyebrow,
+html[lang='ta'] .eyebrow-dark,
+html[lang='ta'] .eyebrow-light,
+html[lang='ta'] .roadmap-eyebrow,
+html[lang='ta'] .palace-pill,
+html[lang='ta'] .night-pill,
+html[lang='ta'] .morning-sun-pill {
+  letter-spacing: 0.08em;
+  text-transform: none;
+}
+
+html[lang='ta'] .navlinks a,
+html[lang='ta'] .mobile-menu a,
+html[lang='ta'] .gold-button,
+html[lang='ta'] .outline-button,
+html[lang='ta'] .outline-dark-button,
+html[lang='ta'] .dl-main-label,
+html[lang='ta'] .gate-scroll-pill,
+html[lang='ta'] .ring-stage-cue {
+  letter-spacing: 0.03em;
+  text-transform: none;
+}
+
+html[lang='ta'] .title-dark,
+html[lang='ta'] .title-light,
+html[lang='ta'] .palace-title,
+html[lang='ta'] .night-title,
+html[lang='ta'] .wishes .display-title {
+  line-height: 1.26;
+  font-size: clamp(30px, 4.6vw, 58px);
+}
+
+html[lang='ta'] .sunrise-night-label h3,
+html[lang='ta'] .sunrise-morning-label h2 {
+  line-height: 1.28;
+  font-size: clamp(26px, 4.6vw, 50px);
+}
+
+html[lang='ta'] .gate-name-tag strong {
+  font-style: normal;
+}
+
+@media (max-width: 680px) {
+  html[lang='ta'] .gate-names {
+    font-size: clamp(24px, 7.2vw, 36px);
+    line-height: 1.28;
+  }
+  html[lang='ta'] .gate-name-tag strong {
+    font-size: clamp(11.5px, 3.3vw, 14px);
+  }
+  html[lang='ta'] .gate-dates strong {
+    font-size: 16px;
+  }
+  html[lang='ta'] .venue-name {
+    font-size: 24px;
+    line-height: 1.3;
+  }
+  html[lang='ta'] .mobile-header-tools {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 390px) {
+  .mobile-header-tools .sound-label {
+    display: none;
+  }
+}
+
+/* ==========================================================
+   Pre-Scroll Language Chooser Overlay & Full Tamil Responsive Polish
+   ========================================================== */
+
+.lang-chooser-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 320;
+  display: grid;
+  place-items: center;
+  padding: 20px max(16px, env(safe-area-inset-left));
+  background: radial-gradient(circle at 50% 42%, rgba(74, 28, 56, 0.94), rgba(10, 11, 27, 0.97) 74%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  animation: lcFadeIn 0.45s ease both;
+}
+
+@keyframes lcFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.lc-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.lc-stars i {
+  position: absolute;
+  top: calc((var(--i) * 19%) % 100%);
+  left: calc((var(--i) * 29%) % 100%);
+  width: 2.5px;
+  height: 2.5px;
+  border-radius: 50%;
+  background: #fff5d6;
+  box-shadow: 0 0 10px var(--gold);
+  animation: twinkle calc(1.8s + (var(--i) * 0.14s)) ease-in-out infinite alternate;
+}
+
+.lc-card {
+  position: relative;
+  z-index: 2;
+  width: min(520px, 100%);
+  padding: clamp(28px, 5vw, 44px) clamp(20px, 4.5vw, 38px);
+  text-align: center;
+  border-radius: 22px;
+  border: 1.5px solid rgba(247, 228, 188, 0.55);
+  background: linear-gradient(160deg, rgba(36, 17, 34, 0.92), rgba(14, 15, 34, 0.95));
+  box-shadow:
+    0 32px 85px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 10px rgba(214, 178, 114, 0.06);
+}
+
+.lc-seal {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  margin: 0 auto 16px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 35% 30%, #f9e4b4, #bf8b44 70%, #7d5120 100%);
+  color: #29121b;
+  font: italic 600 22px var(--serif);
+  box-shadow: 0 0 32px rgba(247, 228, 188, 0.35);
+}
+
+.lc-seal small {
+  font-size: 12px;
+  color: #7d1d44;
+}
+
+.lc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-bottom: 10px;
+}
+
+.lc-title {
+  font: 500 clamp(26px, 5.5vw, 38px) / 1.15 var(--serif);
+  color: var(--palace-ivory);
+  margin: 0 0 8px;
+}
+
+.lc-title em {
+  color: var(--gold-bright);
+  padding: 0 5px;
+}
+
+.lc-sub {
+  font: italic 15.5px / 1.45 var(--serif);
+  color: #d8cbe2;
+  margin: 0 0 24px;
+}
+
+.lc-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.lc-option {
+  border: 1.5px solid rgba(247, 228, 188, 0.52);
+  border-radius: 16px;
+  background: rgba(255, 240, 214, 0.06);
+  color: var(--palace-ivory);
+  padding: 20px 12px;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  min-height: 118px;
+  transition: transform 0.25s var(--ease-royal), background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lc-option:hover,
+.lc-option:active {
+  transform: translateY(-3px);
+  border-color: var(--gold-bright);
+  background: linear-gradient(145deg, rgba(243, 217, 163, 0.96), rgba(192, 141, 72, 0.96));
+  color: #241217;
+  box-shadow: 0 16px 36px rgba(214, 178, 114, 0.35);
+}
+
+.lc-option-ta {
+  font-family: 'Noto Sans Tamil', sans-serif;
+}
+
+.lc-script {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--gold-bright);
+}
+
+.lc-option:hover .lc-script,
+.lc-option:active .lc-script {
+  color: #3a1826;
+}
+
+.lc-option strong {
+  font-size: 16px;
+  letter-spacing: 0.03em;
+}
+
+.lc-option small {
+  font-size: 10.5px;
+  opacity: 0.85;
+}
+
+.lc-hint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 20px 0 0;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #cfc1dc;
+}
+
+@media (max-width: 420px) {
+  .lc-options {
+    gap: 10px;
+  }
+  .lc-option {
+    min-height: 108px;
+    padding: 16px 8px;
+  }
+  .lc-option small {
+    font-size: 9.5px;
+  }
+}
+
+/* ==========================================================
+   Deep Tamil Mobile & Tablet Responsiveness Hardening
+   (Ensures zero clipping of Tamil vowels/long words at 320px–1024px)
+   ========================================================== */
+
+html[lang='ta'] body,
+html[lang='ta'] h1,
+html[lang='ta'] h2,
+html[lang='ta'] h3,
+html[lang='ta'] p,
+html[lang='ta'] span,
+html[lang='ta'] a,
+html[lang='ta'] button {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+/* Keep Tamil nav links spacious on tablets/laptops */
+@media (min-width: 821px) and (max-width: 1180px) {
+  html[lang='ta'] .navlinks {
+    gap: 10px;
+  }
+  html[lang='ta'] .navlinks a {
+    font-size: 10px;
+  }
+}
+
+/* Allow Tamil download label to wrap gracefully inside pill on phones */
+html[lang='ta'] .dl-main-label {
+  white-space: normal;
+  font-size: clamp(10.5px, 2.8vw, 12px);
+  line-height: 1.3;
+}
+
+html[lang='ta'] .dl-sub-label {
+  font-size: 9px;
+  line-height: 1.3;
+}
+
+html[lang='ta'] .gate-scroll-pill {
+  white-space: normal;
+  line-height: 1.35;
+  text-align: center;
+  max-width: 86vw;
+}
+
+html[lang='ta'] .ring-stage-cue {
+  line-height: 1.4;
+  text-align: center;
+  max-width: 92vw;
+}
+
+html[lang='ta'] .night-img-badge,
+html[lang='ta'] .palace-chip,
+html[lang='ta'] .temple-color-badge {
+  white-space: normal;
+  text-align: center;
+  max-width: 90%;
+  line-height: 1.35;
+}
+
+html[lang='ta'] .countdown-label {
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-size: clamp(9.5px, 2.5vw, 11.5px);
+}
+
+html[lang='ta'] .countdown-tabs button {
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-size: clamp(10px, 2.8vw, 11.5px);
+  padding: 8px 12px;
+}
+
+@media (max-width: 680px) {
+  html[lang='ta'] .gate-name-tag {
+    bottom: max(232px, 32vh);
+    padding: 6px 8px;
+    max-width: calc(100% - 10px);
+  }
+  html[lang='ta'] .gate-name-tag small {
+    font-size: 8px;
+    letter-spacing: 0.04em;
+  }
+  html[lang='ta'] .gate-name-tag strong {
+    font-size: clamp(11px, 3.2vw, 14px);
+    white-space: nowrap;
+  }
+  html[lang='ta'] .gate-dates {
+    gap: 10px;
+    padding: 10px 10px;
+  }
+  html[lang='ta'] .gate-dates small {
+    font-size: 8.5px;
+    letter-spacing: 0.02em;
+  }
+  html[lang='ta'] .gate-dates strong {
+    font-size: 14.5px;
+  }
+  html[lang='ta'] .gate-dates span {
+    font-size: 9px;
+  }
+  html[lang='ta'] .gate-line {
+    font-size: 13px;
+    line-height: 1.48;
+  }
+  html[lang='ta'] .gate-venue {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  html[lang='ta'] .night-content-panel .night-title,
+  html[lang='ta'] .palace-title,
+  html[lang='ta'] .title-dark,
+  html[lang='ta'] .title-light {
+    font-size: clamp(24px, 6.8vw, 34px);
+    line-height: 1.32;
+  }
+  html[lang='ta'] .night-date-row {
+    flex-direction: column;
+    gap: 2px;
+  }
+  html[lang='ta'] .night-date-row strong {
+    font-size: 20px;
+  }
+  html[lang='ta'] .marriage-date-banner strong {
+    font-size: 26px;
+  }
+  html[lang='ta'] .parent-card-light strong {
+    font-size: 14.5px;
+    line-height: 1.48;
+  }
+  html[lang='ta'] .profile-row-light strong {
+    font-size: 16.5px;
+    line-height: 1.35;
+  }
+  html[lang='ta'] .profile-row-light p {
+    font-size: 11.5px;
+    line-height: 1.5;
+  }
+  html[lang='ta'] .gallery-four-copy h3 {
+    font-size: 19px;
+    line-height: 1.35;
+  }
+  html[lang='ta'] .venue-name {
+    font-size: 22px;
+    line-height: 1.38;
+  }
+  html[lang='ta'] .rsvp-card-head {
+    font-size: 19px;
+  }
+  html[lang='ta'] .roadmap-chip span {
+    font-size: 13px;
+  }
+  html[lang='ta'] .marquee-row {
+    font-size: clamp(17px, 4.5vw, 24px);
+  }
+}
+
+/* Tablet Portrait/Landscape Tamil polish */
+@media (min-width: 681px) and (max-width: 1024px) {
+  html[lang='ta'] .gate-names {
+    font-size: clamp(32px, 5.2vw, 48px);
+  }
+  html[lang='ta'] .gate-name-tag strong {
+    font-size: 17px;
+  }
+  html[lang='ta'] .night-title,
+  html[lang='ta'] .palace-title {
+    font-size: clamp(32px, 4.8vw, 46px);
+  }
+}
+
+/* ==========================================================
+   FINAL TAMIL MOBILE AUDIT POLISH (320px–480px & Tablets)
+   ========================================================== */
+
+/* Equal symmetrical 50/50 columns so longer Tamil "நிச்சயதார்த்தம்" stays centered */
+html[lang='ta'] .gate-dates {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  align-items: center;
+  width: min(560px, 94vw);
+  text-align: center;
+}
+
+html[lang='ta'] .gate-dates b {
+  justify-self: center;
+}
+
+/* Keep Tamil scroll cue centered & clear of the 48px MobileScrollGuide button */
+@media (max-width: 820px) {
+  html[lang='ta'] .gate-scroll-pill {
+    max-width: 68vw;
+    margin-inline: auto;
+    padding: 8px 14px;
+    font-size: 10px;
+  }
+}
+
+/* Extra-narrow phone polish (320px–420px) for Tamil text */
+@media (max-width: 420px) {
+  html[lang='ta'] .gate-name-tag strong {
+    white-space: normal;
+    line-height: 1.25;
+    font-size: 12px;
+  }
+  html[lang='ta'] .gate-dates {
+    width: 100%;
+    padding: 10px 8px;
+    gap: 8px;
+  }
+  html[lang='ta'] .gate-dates strong {
+    font-size: 13.5px;
+  }
+  html[lang='ta'] .gate-dates small {
+    font-size: 8px;
+    line-height: 1.25;
+  }
+  html[lang='ta'] .gate-dates span {
+    font-size: 8.5px;
+  }
+  html[lang='ta'] .countdown-shell {
+    padding: 20px 12px 22px;
+  }
+  html[lang='ta'] .countdown-grid {
+    gap: 8px;
+  }
+  html[lang='ta'] .countdown-label {
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+  html[lang='ta'] .countdown-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  html[lang='ta'] .countdown-tabs button {
+    padding: 8px 6px;
+    font-size: 9.5px;
+    line-height: 1.25;
+  }
+  html[lang='ta'] .dl-anim-btn {
+    padding: 9px 16px 9px 10px;
+    gap: 10px;
+  }
+  html[lang='ta'] .dl-main-label {
+    font-size: 10px;
+  }
+  html[lang='ta'] .ring-stage-cue {
+    font-size: 9.5px;
+    padding: 7px 12px;
+  }
+  html[lang='ta'] .ring-caption {
+    font-size: 14.5px;
+    line-height: 1.38;
+  }
+  html[lang='ta'] .sunrise-night-label h3,
+  html[lang='ta'] .sunrise-morning-label h2 {
+    font-size: clamp(22px, 6.2vw, 30px);
+    padding: 0 4px;
+  }
+  html[lang='ta'] .rsvp-submit,
+  html[lang='ta'] .gold-button,
+  html[lang='ta'] .outline-button,
+  html[lang='ta'] .outline-dark-button {
+    font-size: 10px;
+    line-height: 1.3;
+    padding: 11px 16px;
+    text-align: center;
+  }
+  html[lang='ta'] .mobile-header-tools .sound-btn {
+    padding: 6px 9px;
+  }
+  html[lang='ta'] .lang-btn-mobile {
+    padding: 6px 9px;
+    font-size: 10px;
+  }
+}
+
+/* Keep footer centered with clean clearance above bottom-right mobile scroll circle */
+@media (max-width: 820px) {
+  .footer {
+    padding-bottom: max(84px, calc(env(safe-area-inset-bottom) + 74px));
+  }
+}

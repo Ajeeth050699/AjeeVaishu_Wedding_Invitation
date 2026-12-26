@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { COUPLE } from '../data/weddingData';
+import { useLang } from '../context/LangContext';
 
 function getTimeLeft(iso) {
   const diff = new Date(iso).getTime() - Date.now();
@@ -14,6 +15,7 @@ function getTimeLeft(iso) {
 }
 
 export function Countdown() {
+  const { t } = useLang();
   const [target, setTarget] = useState('wedding');
   const iso = target === 'wedding' ? COUPLE.weddingIso : COUPLE.engagementIso;
   const [left, setLeft] = useState(() => getTimeLeft(iso));
@@ -25,10 +27,10 @@ export function Countdown() {
   }, [iso]);
 
   const cells = [
-    { label: 'Days', value: left.days },
-    { label: 'Hours', value: left.hours },
-    { label: 'Minutes', value: left.minutes },
-    { label: 'Seconds', value: left.seconds },
+    { label: t.countdown.days, value: left.days },
+    { label: t.countdown.hours, value: left.hours },
+    { label: t.countdown.minutes, value: left.minutes },
+    { label: t.countdown.seconds, value: left.seconds },
   ];
 
   return (
@@ -41,7 +43,7 @@ export function Countdown() {
           className={target === 'engagement' ? 'is-active' : ''}
           onClick={() => setTarget('engagement')}
         >
-          Betrothal · 10 Feb
+          {t.countdown.tabBetrothal}
         </button>
         <button
           type="button"
@@ -50,16 +52,16 @@ export function Countdown() {
           className={target === 'wedding' ? 'is-active' : ''}
           onClick={() => setTarget('wedding')}
         >
-          Wedding · 11 Feb
+          {t.countdown.tabWedding}
         </button>
       </div>
 
       <p className="countdown-sub">
         {left.done
-          ? 'The joyful celebration has begun!'
+          ? t.countdown.done
           : target === 'wedding'
-          ? 'Counting down to the sacred Muhurtham · 7:35 AM IST'
-          : 'Counting down to the Betrothal Evening · 6:30 PM IST'}
+          ? t.countdown.subWedding
+          : t.countdown.subBetrothal}
       </p>
 
       <div className="countdown-grid" aria-live="off">

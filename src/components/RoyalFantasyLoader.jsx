@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { Sparkles } from 'lucide-react';
+import { useLang } from '../context/LangContext';
 
 // Lovable fantasy wedding invitation preloader.
 // Plays a smooth magical golden monogram reveal on initial visit (~1.9s),
 // then dissolves gracefully right into the Boy/Girl Split-Gate Hero.
 export function RoyalFantasyLoader() {
+  const { t } = useLang();
   const [phase, setPhase] = useState('loading'); // 'loading' | 'leaving' | 'gone'
 
   useEffect(() => {
@@ -52,19 +54,19 @@ export function RoyalFantasyLoader() {
         </div>
 
         <p className="fl-kicker">
-          <Sparkles size={12} /> Royal Wedding Invitation <Sparkles size={12} />
+          <Sparkles size={12} /> {t.loader.kicker} <Sparkles size={12} />
         </p>
 
         <h2 className="fl-names">
-          R. Ajeeth <em>&amp;</em> Dr. R. Vaishnavi
+          {t.loader.namesA} <em>&amp;</em> {t.loader.namesB}
         </h2>
 
         <div className="fl-bar" aria-hidden="true">
           <span className="fl-bar-fill" />
         </div>
 
-        <p className="fl-hint">Preparing your magical invitation…</p>
-        <p className="fl-tap-music">Tap anywhere to start music immediately</p>
+        <p className="fl-hint">{t.loader.hint}</p>
+        <p className="fl-tap-music">{t.loader.tapMusic}</p>
       </div>
     </div>
   );

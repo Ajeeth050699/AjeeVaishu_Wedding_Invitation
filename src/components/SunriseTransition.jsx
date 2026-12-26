@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Sun, ArrowDown } from 'lucide-react';
 import { ASSETS } from '../data/weddingData';
+import { useLang } from '../context/LangContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -11,6 +12,7 @@ gsap.registerPlugin(ScrollTrigger);
 // 2. On Scroll: Golden morning sun rises with rotating volumetric rays & glowing sky crossfade.
 // 3. After Sunrise: The temple gracefully transforms from shadow into its TRUE vibrant real painted colors!
 export function SunriseTransition() {
+  const { t } = useLang();
   const ref = useRef(null);
 
   useEffect(() => {
@@ -131,24 +133,24 @@ export function SunriseTransition() {
 
       <div className="sunrise-copy">
         <div className="sunrise-night-label">
-          <small>Before Sunrise · 11 February 2027</small>
-          <h3>In quiet shadow, the temple waits…</h3>
+          <small>{t.sunrise.beforeEyebrow}</small>
+          <h3>{t.sunrise.beforeTitle}</h3>
           <span className="sunrise-cue">
-            Scroll to watch the sun rise <ArrowDown size={13} />
+            {t.sunrise.beforeCue} <ArrowDown size={13} />
           </span>
         </div>
 
         <div className="sunrise-morning-label">
           <div className="morning-sun-pill">
-            <Sun size={14} /> Sunrise · Sacred Muhurtham Morning
+            <Sun size={14} /> {t.sunrise.pill}
           </div>
-          <h2>Awakened in Golden Light</h2>
-          <p>Sacred Marriage at Sri Ninranarayana Perumal Temple, Thiruthangal</p>
+          <h2>{t.sunrise.afterTitle}</h2>
+          <p>{t.sunrise.afterSub}</p>
         </div>
       </div>
 
       <div className="temple-color-badge" aria-hidden="true">
-        11 Feb 2027 · 7:35 AM Muhurtham
+        {t.sunrise.badge}
       </div>
 
       <div className="sunrise-light-veil" aria-hidden="true" />

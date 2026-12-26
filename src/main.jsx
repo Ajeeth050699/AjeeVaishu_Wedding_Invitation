@@ -31,6 +31,7 @@ import {
 } from './data/weddingData';
 import { RosePetalsCanvas } from './components/RosePetalsCanvas';
 import { RoyalFantasyLoader } from './components/RoyalFantasyLoader';
+import { MobileScrollGuide } from './components/MobileScrollGuide';
 import { AUDIO_TRACKS, AudioButton, BgMusicPlayer } from './components/AmbientAudio';
 import { SplitGateHero } from './components/SplitGateHero';
 import { NightBetrothal } from './components/NightBetrothal';
@@ -710,6 +711,9 @@ function App() {
           {COUPLE.groom} &amp; {COUPLE.bride}
         </small>
       </footer>
+
+      {/* Persistent Animated Scroll Guide for Mobile & Tablet */}
+      <MobileScrollGuide />
 
       <div className="grain" aria-hidden="true" />
 

@@ -88,14 +88,14 @@ export function LightPalaceMarriage({ onSaveCalendar }) {
       <div className="palace-inner">
         <div className="palace-heading reveal">
           <div className="palace-pill">
-            <Sun size={13} /> Morning · Light Palace Ceremony
+            <Sun size={13} /> Morning · Sacred Kovil Ceremony
           </div>
           <h2 className="palace-title">
-            The Royal Palace <em>Marriage</em>
+            The Sacred Temple <em>Marriage</em>
           </h2>
           <p className="palace-sub">
-            Morning sunbeams stream across carved stone pillars, fresh jasmine garlands sway in the
-            breeze, and sacred vows unite two souls forever.
+            At the divine Sri Ninranarayana Perumal Temple, morning sunbeams illuminate carved
+            stone pillars as sacred vows unite two souls forever.
           </p>
         </div>
 
@@ -132,8 +132,8 @@ export function LightPalaceMarriage({ onSaveCalendar }) {
             <div className="marriage-detail-row">
               <MapPin size={16} />
               <div>
-                <b>{COUPLE.venue}</b>
-                <small>{COUPLE.venueAddress}, Tamil Nadu</small>
+                <b>Sri Ninranarayana Perumal Temple</b>
+                <small>Thiruthangal, Tamil Nadu · Reception &amp; Feast at {COUPLE.venue}</small>
               </div>
             </div>
 

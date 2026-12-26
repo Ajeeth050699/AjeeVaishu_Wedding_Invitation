@@ -41,7 +41,7 @@ export const ASSETS = {
   betrothalCouple: `${A}animatic-engagement-3d.jpg`,
   betrothalRings: `${A}event-betrothal-rings-3d.jpg`,
 
-  // Sunrise temple shadow → real color transition (Srivilliputhur Andal & Madurai Meenakshi inspired)
+  // Sunrise temple shadow → real color transition (Sri Ninranarayana Perumal Temple, Thiruthangal)
   templeGopuramSunrise: `${A}temple-gopuram-sunrise.jpg`,
 
   // Light Palace Marriage theme (bright sunlit Kalyana Mandapam!)
@@ -151,8 +151,8 @@ export function downloadWeddingICS() {
     'DTSTART:20270211T020500Z',
     'DTEND:20270211T030000Z',
     'SUMMARY:Wedding - Selvan R. Ajeeth @ Saravana & Dr. R. Vaishnavi',
-    'DESCRIPTION:Traditional Tamil wedding muhurtham (7:35 AM - 8:30 AM).',
-    'LOCATION:A.P.S. Kalyana Mandapam, Virudhunagar Road, Thiruthangal, Tamil Nadu',
+    'DESCRIPTION:Sacred Tamil wedding muhurtham (7:35 AM - 8:30 AM) at Sri Ninranarayana Perumal Temple, Thiruthangal. Feast at A.P.S. Kalyana Mandapam.',
+    'LOCATION:Sri Ninranarayana Perumal Temple, Thiruthangal, Tamil Nadu',
     'END:VEVENT',
     'END:VCALENDAR',
   ].join('\r\n');

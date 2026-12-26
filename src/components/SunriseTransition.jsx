@@ -6,7 +6,7 @@ import { ASSETS } from '../data/weddingData';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Iconic South Indian Dravidian Temple Sunrise Transition (Srivilliputhur Andal & Madurai Meenakshi inspired)
+// Sacred South Indian Temple Sunrise Transition — Sri Ninranarayana Perumal Temple, Thiruthangal
 // 1. Before Sunrise: Full-bleed Rajagopuram appears as a dramatic dark shadow silhouette under starry midnight sky.
 // 2. On Scroll: Golden morning sun rises with rotating volumetric rays & glowing sky crossfade.
 // 3. After Sunrise: The temple gracefully transforms from shadow into its TRUE vibrant real painted colors!
@@ -143,7 +143,7 @@ export function SunriseTransition() {
             <Sun size={14} /> Sunrise · Sacred Muhurtham Morning
           </div>
           <h2>Awakened in Golden Light</h2>
-          <p>Inspired by Srivilliputhur Andal &amp; Madurai Meenakshi heritage</p>
+          <p>Sacred Marriage at Sri Ninranarayana Perumal Temple, Thiruthangal</p>
         </div>
       </div>
 

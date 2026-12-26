@@ -4377,3 +4377,12 @@ section {
     animation: none !important;
   }
 }
+
+.fl-tap-music {
+  margin: 10px 0 0;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(247, 228, 188, 0.72);
+  animation: twinkle 1.6s ease-in-out infinite alternate;
+}

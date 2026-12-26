@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Volume2, VolumeX, SkipForward } from 'lucide-react';
 
 export const AUDIO_TRACKS = [
@@ -6,38 +6,72 @@ export const AUDIO_TRACKS = [
   { src: '/audio/bg-music-2.mp3', label: 'Song 2' },
 ];
 
-// Single shared MP3 background music engine (mounted ONCE in App to prevent duplicate audio!).
-// Loops smoothly, auto-falls back to Song 2 on load error, and unlocks cleanly on first user tap
-// if the browser blocks initial autoplay.
+// Single shared MP3 background music engine (mounted ONCE in App to prevent duplicate audio).
+// Attempts instant zero-delay autoplay immediately on mount; if the browser's autoplay policy
+// blocks unmuted audio on first visit, unlocks immediately on the very first touch/click/key anywhere.
 export function BgMusicPlayer({ active, onSetActive, trackIdx, onTrackChange }) {
   const audioRef = useRef(null);
 
   useEffect(() => {
     const el = audioRef.current;
     if (!el) return;
-    el.src = AUDIO_TRACKS[trackIdx].src;
+
+    const targetSrc = AUDIO_TRACKS[trackIdx].src;
+    if (!el.src.endsWith(targetSrc)) {
+      el.src = targetSrc;
+      el.load();
+    }
     el.loop = true;
     el.preload = 'auto';
-    el.volume = 0.42;
+    el.volume = 0.45;
 
-    if (active) {
-      el.play().catch(() => {
-        // Browser blocked autoplay until first user gesture; listen once
-        const unlock = () => {
-          el.play()
-            .then(() => {
-              onSetActive?.(true);
-            })
-            .catch(() => {});
-          window.removeEventListener('pointerdown', unlock);
-          window.removeEventListener('keydown', unlock);
-        };
-        window.addEventListener('pointerdown', unlock, { once: true, passive: true });
-        window.addEventListener('keydown', unlock, { once: true, passive: true });
-      });
-    } else {
+    if (!active) {
       el.pause();
+      return;
     }
+
+    let cleanupUnlock = () => {};
+
+    const tryPlay = () => {
+      const p = el.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          onSetActive?.(true);
+          cleanupUnlock();
+        }).catch(() => {
+          // Browser blocked unmuted autoplay until first real user gesture
+        });
+      }
+    };
+
+    // Instant zero-delay attempt on load
+    tryPlay();
+
+    const unlock = () => {
+      if (!active) return;
+      if (el.paused) {
+        el.play()
+          .then(() => {
+            onSetActive?.(true);
+            cleanupUnlock();
+          })
+          .catch(() => {});
+      } else {
+        cleanupUnlock();
+      }
+    };
+
+    const opts = { capture: true, passive: true };
+    const events = ['touchstart', 'pointerdown', 'click', 'keydown'];
+    events.forEach((ev) => window.addEventListener(ev, unlock, opts));
+
+    cleanupUnlock = () => {
+      events.forEach((ev) => window.removeEventListener(ev, unlock, opts));
+    };
+
+    return () => {
+      cleanupUnlock();
+    };
   }, [active, trackIdx, onSetActive]);
 
   const handleError = () => {
@@ -46,7 +80,7 @@ export function BgMusicPlayer({ active, onSetActive, trackIdx, onTrackChange }) 
     }
   };
 
-  return <audio ref={audioRef} onError={handleError} playsInline />;
+  return <audio ref={audioRef} autoPlay loop preload="auto" onError={handleError} playsInline />;
 }
 
 export function AudioButton({ active, onToggle, trackIdx, onNextTrack, showSkip = false }) {

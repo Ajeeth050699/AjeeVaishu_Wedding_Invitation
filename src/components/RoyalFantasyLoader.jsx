@@ -64,6 +64,7 @@ export function RoyalFantasyLoader() {
         </div>
 
         <p className="fl-hint">Preparing your magical invitation…</p>
+        <p className="fl-tap-music">Tap anywhere to start music immediately</p>
       </div>
     </div>
   );

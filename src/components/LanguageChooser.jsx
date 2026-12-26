@@ -1,21 +1,13 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Sparkles, Globe } from 'lucide-react';
 import { useLang } from '../context/LangContext';
 
 // Elegant pre-scroll language chooser shown right after the fantasy loader.
 // Choosing English or தமிழ் sets the whole website language immediately AND serves as
 // the first user gesture so background music starts instantly with zero delay.
+// Scroll lock is managed centrally in App so overlays can never deadlock body overflow.
 export function LanguageChooser({ open, onSelect }) {
   const { setLang } = useLang();
-
-  useEffect(() => {
-    if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = prev;
-    };
-  }, [open]);
 
   if (!open) return null;
 

@@ -1,29 +1,28 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Sparkles } from 'lucide-react';
 import { useLang } from '../context/LangContext';
 
 // Lovable fantasy wedding invitation preloader.
 // Plays a smooth magical golden monogram reveal on initial visit (~1.9s),
 // then dissolves gracefully right into the Boy/Girl Split-Gate Hero.
-export function RoyalFantasyLoader() {
+export function RoyalFantasyLoader({ onDone }) {
   const { t } = useLang();
   const [phase, setPhase] = useState('loading'); // 'loading' | 'leaving' | 'gone'
+  const onDoneRef = useRef(onDone);
+  onDoneRef.current = onDone;
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
 
     const t1 = window.setTimeout(() => setPhase('leaving'), prefersReduced ? 280 : 1850);
     const t2 = window.setTimeout(() => {
-      document.body.style.overflow = prevOverflow;
       setPhase('gone');
+      onDoneRef.current?.();
     }, prefersReduced ? 560 : 2550);
 
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
-      document.body.style.overflow = prevOverflow;
     };
   }, []);
 

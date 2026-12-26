@@ -58,9 +58,25 @@ function App() {
   const [audioOn, setAudioOn] = useState(true);
   const [trackIdx, setTrackIdx] = useState(0);
   const [toast, setToast] = useState('');
+  const [loaderDone, setLoaderDone] = useState(false);
   const [showLangPicker, setShowLangPicker] = useState(true);
   const [lightboxIdx, setLightboxIdx] = useState(null);
   const [activeId, setActiveId] = useState('home');
+
+  // Single source of truth for body scroll lock (prevents loader/picker race condition!)
+  useEffect(() => {
+    const locked = !loaderDone || showLangPicker;
+    document.body.style.overflow = locked ? 'hidden' : '';
+    document.documentElement.style.overflow = locked ? 'hidden' : '';
+    if (!locked) {
+      const id = window.setTimeout(() => ScrollTrigger.refresh(), 120);
+      return () => clearTimeout(id);
+    }
+    return () => {
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
+    };
+  }, [loaderDone, showLangPicker]);
 
   const nextTrack = () => setTrackIdx((i) => (i + 1) % AUDIO_TRACKS.length);
 
@@ -357,7 +373,7 @@ function App() {
 
   return (
     <div ref={rootRef} className={`site-shell ${lang === 'ta' ? 'lang-ta' : 'lang-en'}`}>
-      <RoyalFantasyLoader />
+      <RoyalFantasyLoader onDone={() => setLoaderDone(true)} />
 
       <LanguageChooser
         open={showLangPicker}

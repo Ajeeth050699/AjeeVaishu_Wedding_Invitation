@@ -5519,3 +5519,109 @@ html[lang='ta'] .fairy-speech-bubble {
     margin: 0 !important;
   }
 }
+
+/* ==========================================================
+   FIX: Keep Download Button FULL-SIZE & Perfectly Aligned
+   Beside Fairy (Desktop) / Below Fairy (Mobile <= 680px)
+   ========================================================== */
+
+/* Desktop & Tablet: button NEVER shrinks beside the fairy */
+.dl-with-fairy .dl-anim-wrap {
+  flex: 0 0 auto;
+  width: auto;
+}
+
+.dl-with-fairy .dl-anim-btn {
+  width: auto;
+  min-width: 270px;
+  flex-shrink: 0;
+}
+
+/* Mobile (320px–680px): Stack fairy cleanly ABOVE left edge of full-width button
+   so the Download Invitation Card button stays 100% full-width & un-shrunk! */
+@media (max-width: 680px) {
+  .dl-with-fairy {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    width: 100%;
+    max-width: 332px;
+    margin: 0 auto;
+  }
+
+  .love-fairy-guide {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 6px;
+    margin-left: 8px !important;
+    margin-bottom: 0 !important;
+  }
+
+  .fairy-figure {
+    width: 44px !important;
+    height: 44px !important;
+    order: 1;
+  }
+
+  .fairy-speech-bubble {
+    order: 2;
+    margin-bottom: 0 !important;
+    padding: 4px 10px !important;
+    font-size: 9px !important;
+  }
+
+  .fairy-speech-bubble::after {
+    display: none !important;
+  }
+
+  .dl-with-fairy .dl-anim-wrap {
+    width: 100% !important;
+    max-width: 332px !important;
+    flex: none !important;
+  }
+
+  .dl-with-fairy .dl-anim-btn {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 52px !important;
+    padding: 9px 14px 9px 10px !important;
+  }
+
+  .dl-main-label {
+    font-size: 10.5px !important;
+    letter-spacing: 0.08em !important;
+    white-space: nowrap !important;
+  }
+
+  html[lang='ta'] .dl-main-label {
+    font-size: 10px !important;
+    letter-spacing: 0.02em !important;
+    white-space: normal !important;
+  }
+
+  .dl-sub-label {
+    font-size: 8.5px !important;
+  }
+
+  .gate-center-actions {
+    gap: 8px;
+    margin-top: 10px !important;
+  }
+
+  .gate-center-actions .outline-button {
+    width: 100%;
+    max-width: 240px;
+    margin: 0 auto;
+  }
+}
+
+/* Tablet Portrait/Landscape (681px–900px) */
+@media (min-width: 681px) and (max-width: 900px) {
+  .dl-with-fairy .dl-anim-btn {
+    min-width: 255px;
+  }
+  .gate-center-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

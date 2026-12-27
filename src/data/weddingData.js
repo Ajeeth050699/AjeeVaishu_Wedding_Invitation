@@ -29,10 +29,11 @@ export const ASSETS = {
   // Download-only official invitation card (NOT previewed on hero, NOT shown in gallery)
   invitationCard: `${A}wedding-invitation-card-v2.jpg`,
 
-  // Opening Split Gate (Boy Left, Girl Right)
+  // Opening Split Gate (Boy Left, Girl Right) + Cute Love Fairy Angel
   gateGroom: `${A}animatic-groom-royal-3d.jpg`,
   gateBride: `${A}animatic-bride-royal-3d.jpg`,
   heroCenterBackdrop: `${A}animatic-mandapam-wide-3d.jpg`,
+  loveFairy: `${A}love-fairy-angel.png`,
 
   // Night Betrothal theme (starlit royal palace courtyard + realistic 2-frame ring exchange)
   betrothalPalaceBg: `${A}scene-night-palace-wide.jpg`,

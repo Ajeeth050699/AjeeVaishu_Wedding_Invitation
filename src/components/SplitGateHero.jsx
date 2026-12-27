@@ -1,18 +1,19 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowDown, CalendarDays, MapPin } from 'lucide-react';
+import { ArrowDown, CalendarDays, MapPin, Sparkles } from 'lucide-react';
 import { ASSETS } from '../data/weddingData';
 import { AnimatedDownloadButton } from './AnimatedDownloadButton';
 import { useLang } from '../context/LangContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Opening Split-Gate Parallax:
-// Boy (left) and Girl (right) stand together in the center.
-// As the guest scrolls, Boy glides LEFT and Girl glides RIGHT like royal palace gates,
-// smoothly revealing the next section rising straight out from the center between them —
-// with a clean Download Invitation Card button (no card preview image at the start).
+// Opening Split-Gate Parallax + Flying Love Fairy Angel:
+// 1. Boy (left) and Girl (right) part like royal palace gates as you scroll.
+// 2. Center welcome card (names, dates, venue, animated Download button) rises into view.
+// 3. A small transparent Love Fairy Angel starts at the RIGHT corner near the couple's name,
+//    then smoothly arcs around to rest cleanly on the LEFT side beside the Download button,
+//    showing a tiny crisp speech bubble ("Download →" / "பதிவிறக்க →") with ZERO overlap!
 export function SplitGateHero({ onDownloadCard, onSaveCalendar }) {
   const { t } = useLang();
   const wrapRef = useRef(null);
@@ -22,66 +23,108 @@ export function SplitGateHero({ onDownloadCard, onSaveCalendar }) {
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
+      const w = window.innerWidth;
+      const isMobile = w < 681;
+      const isTablet = w >= 681 && w <= 1024;
+
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: wrapRef.current,
           start: 'top top',
-          end: () => `+=${window.innerWidth < 700 ? 950 : 1250}`,
+          end: () => `+=${isMobile ? 1220 : 1620}`,
           pin: true,
           scrub: 0.75,
           anticipatePin: 1,
         },
       });
 
-      // Fade out opening title cue slightly first
-      tl.to('.gate-intro-cue', { opacity: 0, y: -24, duration: 0.28, ease: 'power2.in' }, 0);
+      // Opening title cue fades cleanly
+      tl.to('.gate-intro-cue', { opacity: 0, y: -24, duration: 0.24, ease: 'power2.in' }, 0);
 
       // Boy slides LEFT like a grand gate door
       tl.to(
         '.gate-left',
-        { xPercent: -102, rotateY: 12, scale: 1.04, duration: 1, ease: 'power2.inOut' },
-        0.08
+        { xPercent: -102, rotateY: 12, scale: 1.04, duration: 0.78, ease: 'power2.inOut' },
+        0.04
       );
-      tl.to(
-        '.gate-left img',
-        { xPercent: 8, scale: 1.08, duration: 1, ease: 'none' },
-        0.08
-      );
+      tl.to('.gate-left img', { xPercent: 8, scale: 1.08, duration: 0.78, ease: 'none' }, 0.04);
 
       // Girl slides RIGHT like a grand gate door
       tl.to(
         '.gate-right',
-        { xPercent: 102, rotateY: -12, scale: 1.04, duration: 1, ease: 'power2.inOut' },
-        0.08
+        { xPercent: 102, rotateY: -12, scale: 1.04, duration: 0.78, ease: 'power2.inOut' },
+        0.04
       );
-      tl.to(
-        '.gate-right img',
-        { xPercent: -8, scale: 1.08, duration: 1, ease: 'none' },
-        0.08
-      );
+      tl.to('.gate-right img', { xPercent: -8, scale: 1.08, duration: 0.78, ease: 'none' }, 0.04);
 
-      // Golden seam dissolves as the gate parts
-      tl.to('.gate-seam', { opacity: 0, scaleY: 1.25, duration: 0.35, ease: 'power2.out' }, 0.05);
+      // Golden seam dissolves
+      tl.to('.gate-seam', { opacity: 0, scaleY: 1.25, duration: 0.28, ease: 'power2.out' }, 0.04);
 
-      // Center emerging section rises dramatically from the middle between them
+      // Center emerging section rises between the gates
       tl.fromTo(
         '.gate-reveal-bg',
         { scale: 1.22, filter: 'brightness(0.32)' },
-        { scale: 1.03, filter: 'brightness(0.56)', duration: 1, ease: 'power2.out' },
-        0.05
+        { scale: 1.03, filter: 'brightness(0.56)', duration: 0.85, ease: 'power2.out' },
+        0.04
       );
       tl.fromTo(
         '.gate-center-content',
-        { scale: 0.84, y: 36, opacity: 0 },
-        { scale: 1, y: 0, opacity: 1, duration: 0.72, ease: 'power3.out' },
-        0.18
+        { scale: 0.88, y: 30, opacity: 0 },
+        { scale: 1, y: 0, opacity: 1, duration: 0.56, ease: 'power3.out' },
+        0.16
       );
       tl.fromTo(
         '.gate-center-actions',
-        { y: 18, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.48, ease: 'power3.out' },
-        0.34
+        { y: 16, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.38, ease: 'power3.out' },
+        0.26
       );
+
+      // Fairy flies FROM the RIGHT corner beside the couple's name
+      // TO her exact resting spot (x:0, y:0) right beside the LEFT of the Download button!
+      const startX = isMobile ? w * 0.62 : isTablet ? 470 : 620;
+      const startY = isMobile ? -295 : isTablet ? -300 : -320;
+      const midX = isMobile ? w * 0.42 : isTablet ? 330 : 420;
+      const midY = isMobile ? -120 : -140;
+
+      // Top right: fairy starts facing LEFT (looking toward the couple's names)
+      gsap.set('.fairy-img', { scaleX: 1 });
+
+      tl.fromTo(
+        '.love-fairy-guide',
+        { opacity: 0, scale: 0.5, x: startX, y: startY, rotate: 10 },
+        { opacity: 1, scale: 1, x: startX * 0.92, y: startY, rotate: -6, duration: 0.16, ease: 'back.out(1.4)' },
+        0.4
+      );
+
+      // Playful arc gliding down and across toward the LEFT of the button
+      tl.to(
+        '.love-fairy-guide',
+        { x: midX, y: midY, rotate: 8, scale: 1.05, duration: 0.2, ease: 'sine.inOut' },
+        0.54
+      );
+      tl.to(
+        '.love-fairy-guide',
+        { x: 0, y: 0, rotate: 0, scale: 1, duration: 0.24, ease: 'power2.out' },
+        0.72
+      );
+
+      // As she lands on the left side, she smoothly turns around to face RIGHT toward the Download button!
+      tl.to(
+        '.fairy-img',
+        { scaleX: -1, duration: 0.18, ease: 'power2.inOut' },
+        0.7
+      );
+
+      // Tiny simple speech bubble pops right beside her pointing to the Download button
+      tl.fromTo(
+        '.fairy-speech-bubble',
+        { opacity: 0, scale: 0.6, y: 6 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: 'back.out(1.7)' },
+        0.84
+      );
+
+      tl.to({}, { duration: 0.18 });
     }, wrapRef);
 
     return () => ctx.revert();
@@ -89,7 +132,6 @@ export function SplitGateHero({ onDownloadCard, onSaveCalendar }) {
 
   return (
     <section className="split-gate" id="home" ref={wrapRef} aria-label="Opening wedding gate">
-      {/* Revealed Center Section (appears straight between Boy & Girl as gates part) */}
       <div className="gate-reveal-layer">
         <img
           src={ASSETS.heroCenterBackdrop}
@@ -134,7 +176,32 @@ export function SplitGateHero({ onDownloadCard, onSaveCalendar }) {
           </div>
 
           <div className="gate-center-actions">
-            <AnimatedDownloadButton onClick={onDownloadCard} />
+            {/* Fairy lands cleanly to the LEFT of the Download button with zero overlap */}
+            <div className="dl-with-fairy">
+              <button
+                type="button"
+                className="love-fairy-guide"
+                onClick={onDownloadCard}
+                aria-label={t.dlBtn.label}
+              >
+                <span className="fairy-speech-bubble">
+                  <Sparkles size={10} className="fsb-spark" aria-hidden="true" />
+                  <span>{t.dlBtn.fairyMsg}</span>
+                </span>
+                <span className="fairy-figure">
+                  <img
+                    src={ASSETS.loveFairy}
+                    alt=""
+                    className="fairy-img"
+                  />
+                  <span className="fairy-dust d1" aria-hidden="true" />
+                  <span className="fairy-dust d2" aria-hidden="true" />
+                </span>
+              </button>
+
+              <AnimatedDownloadButton onClick={onDownloadCard} />
+            </div>
+
             <button type="button" className="outline-button" onClick={onSaveCalendar}>
               <CalendarDays size={15} /> {t.gate.saveDates}
             </button>
@@ -142,7 +209,7 @@ export function SplitGateHero({ onDownloadCard, onSaveCalendar }) {
         </div>
       </div>
 
-      {/* Left Gate Panel — Groom (slides LEFT on scroll) */}
+      {/* Left Gate Panel — Groom */}
       <div className="gate-panel gate-left" aria-hidden="true">
         <img src={ASSETS.gateGroom} alt="" fetchPriority="high" />
         <div className="gate-panel-tint tint-left" />
@@ -152,7 +219,7 @@ export function SplitGateHero({ onDownloadCard, onSaveCalendar }) {
         </div>
       </div>
 
-      {/* Right Gate Panel — Bride (slides RIGHT on scroll) */}
+      {/* Right Gate Panel — Bride */}
       <div className="gate-panel gate-right" aria-hidden="true">
         <img src={ASSETS.gateBride} alt="" fetchPriority="high" />
         <div className="gate-panel-tint tint-right" />
@@ -162,10 +229,8 @@ export function SplitGateHero({ onDownloadCard, onSaveCalendar }) {
         </div>
       </div>
 
-      {/* Glowing Center Seam */}
       <div className="gate-seam" aria-hidden="true" />
 
-      {/* Opening Scroll Cue (sits cleanly over the joined couple gate before scrolling) */}
       <div className="gate-intro-cue">
         <div className="gate-intro-badge">A♡V</div>
         <p className="gate-intro-sub">{t.gate.togetherSub}</p>

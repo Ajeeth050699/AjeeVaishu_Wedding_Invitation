@@ -60,6 +60,7 @@ export const TRANSLATIONS = {
       saved: 'Invitation Saved!',
       savedSub: 'Check your downloads',
       guide: 'Tap to save on your phone',
+      fairyMsg: 'Download →',
     },
     roadmapEyebrow: 'Scroll Journey Roadmap',
     roadmap: [
@@ -298,6 +299,7 @@ export const TRANSLATIONS = {
       saved: 'பத்திரிகை சேமிக்கப்பட்டது!',
       savedSub: 'உங்கள் பதிவிறக்கங்களில் பார்க்கவும்',
       guide: 'உங்கள் கைபேசியில் சேமிக்க தட்டவும்',
+      fairyMsg: 'பதிவிறக்க →',
     },
     roadmapEyebrow: 'திருமணப் பயண வழித்தடம்',
     roadmap: [

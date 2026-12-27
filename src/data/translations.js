@@ -84,7 +84,6 @@ export const TRANSLATIONS = {
       highlights: [
         'Ring Exchange & Family Blessings',
         'Starlit Courtyard Dinner',
-        'Attire: Royal Plum · Blush Rose · Gold',
       ],
       badge: 'Starlit Evening · 3D Scene',
     },
@@ -113,7 +112,6 @@ export const TRANSLATIONS = {
         'Traditional Tamil Muhurtham & Nadaswaram',
         'Shower of Fresh Jasmine & Rose Petals',
         'Grand South Indian Banana-Leaf Feast',
-        'Attire: Kanchipuram Silk · Antique Gold · Maroon',
       ],
       saveBtn: 'Save Muhurtham to Calendar',
     },
@@ -324,7 +322,6 @@ export const TRANSLATIONS = {
       highlights: [
         'மோதிரம் மாற்றம் & குடும்ப ஆசீர்வாதம்',
         'அரங்கத்தில் இரவு விருந்து உபசரிப்பு',
-        'உடை நிறம்: பிளம் · இளஞ்சிவப்பு · தங்கம்',
       ],
       badge: 'நட்சத்திர மாலை · 3D காட்சி',
     },
@@ -353,7 +350,6 @@ export const TRANSLATIONS = {
         'பாரம்பரிய தமிழ் முகூர்த்தம் & நாதஸ்வரம்',
         'மல்லிகை மற்றும் ரோஜா மலர்மழை ஆசி',
         'தென்னிந்திய வாழை இலைத் திருமண விருந்து',
-        'உடை: காஞ்சிபுரம் பட்டு · தங்கம் · அரக்கு',
       ],
       saveBtn: 'முகூர்த்த நாளை சேமிக்கவும்',
     },

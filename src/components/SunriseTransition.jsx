@@ -37,7 +37,20 @@ export function SunriseTransition() {
       tl.to('.temple-tint-night', { opacity: 0, duration: 0.62, ease: 'power1.inOut' }, 0.08);
       tl.to('.temple-tint-dawn', { opacity: 0.85, duration: 0.36, ease: 'power1.inOut' }, 0.14);
       tl.to('.temple-tint-dawn', { opacity: 0, duration: 0.42, ease: 'power1.inOut' }, 0.5);
-      tl.to('.sunrise-stars', { opacity: 0, duration: 0.4, ease: 'power2.out' }, 0.06);
+
+      // Moon & stars glide DOWN behind the horizon as the night gives way to sunrise!
+      tl.fromTo(
+        '.sunrise-stars',
+        { yPercent: 0, opacity: 1 },
+        { yPercent: 44, opacity: 0, duration: 0.58, ease: 'power2.in' },
+        0.02
+      );
+      tl.fromTo(
+        '.setting-moon-wrap',
+        { yPercent: 0, xPercent: 0, scale: 1, rotate: -6, opacity: 1 },
+        { yPercent: 210, xPercent: -32, scale: 0.72, rotate: 18, opacity: 0, duration: 0.6, ease: 'power2.in' },
+        0.02
+      );
 
       // MAIN MAGIC: The exact same Rajagopuram shifts from dark SHADOW silhouette -> FULL REAL PAINTED COLORS!
       tl.fromTo(
@@ -114,11 +127,34 @@ export function SunriseTransition() {
       <div className="temple-tint-night" aria-hidden="true" />
       <div className="temple-tint-dawn" aria-hidden="true" />
 
-      {/* Twinkling stars visible before sunrise */}
+      {/* Rich twinkling stars & larger setting crescent moon — both descend as the golden sun rises! */}
       <div className="sunrise-stars" aria-hidden="true">
-        {Array.from({ length: 22 }, (_, i) => (
-          <i key={i} style={{ '--i': i }} />
+        {Array.from({ length: 62 }, (_, i) => (
+          <i
+            key={i}
+            style={{
+              '--i': i,
+              top: `${((i * 41 + 9) % 62)}%`,
+              left: `${((i * 59 + 5) % 98) + 1}%`,
+            }}
+          />
         ))}
+      </div>
+      <div className="setting-moon-wrap" aria-hidden="true">
+        <div className="crescent-glow" />
+        <svg viewBox="0 0 100 100" className="crescent-svg">
+          <defs>
+            <linearGradient id="moonGradSet" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#fffdf2" />
+              <stop offset="55%" stopColor="#f8e3ae" />
+              <stop offset="100%" stopColor="#d9b778" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M66 12 A38 38 0 1 0 88 74 A30 30 0 1 1 66 12 Z"
+            fill="url(#moonGradSet)"
+          />
+        </svg>
       </div>
 
       {/* Radiant Rising Sun + Volumetric Rays (screen-blended for natural glow over sky) */}

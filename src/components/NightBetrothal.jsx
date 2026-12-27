@@ -36,11 +36,23 @@ export function NightBetrothal({ onDownloadCard }) {
         },
       });
 
-      // Subtle royal night palace backdrop parallax
+      // Subtle royal night palace backdrop parallax + gentle glowing moon drift
       tl.fromTo(
         '.night-bg-img',
         { scale: 1.12, yPercent: -4 },
         { scale: 1.02, yPercent: 6, duration: 1, ease: 'none' },
+        0
+      );
+      tl.fromTo(
+        '.night-crescent-wrap',
+        { yPercent: -8, xPercent: 0, rotate: -6, opacity: 0.95 },
+        { yPercent: 48, xPercent: -12, rotate: 8, opacity: 0.85, duration: 1, ease: 'none' },
+        0
+      );
+      tl.fromTo(
+        '.night-stars',
+        { yPercent: 0, opacity: 0.95 },
+        { yPercent: 18, opacity: 0.72, duration: 1, ease: 'none' },
         0
       );
 
@@ -133,11 +145,34 @@ export function NightBetrothal({ onDownloadCard }) {
       <div className="night-shade" aria-hidden="true" />
       <div className="night-palace-arch" aria-hidden="true" />
 
-      {/* Twinkling starfield over the night palace sky */}
+      {/* Rich twinkling starfield + larger glowing crescent moon over the night palace sky */}
       <div className="night-stars" aria-hidden="true">
-        {Array.from({ length: 22 }, (_, i) => (
-          <i key={i} style={{ '--i': i }} />
+        {Array.from({ length: 56 }, (_, i) => (
+          <i
+            key={i}
+            style={{
+              '--i': i,
+              top: `${((i * 37 + 11) % 64)}%`,
+              left: `${((i * 53 + 7) % 98) + 1}%`,
+            }}
+          />
         ))}
+      </div>
+      <div className="night-crescent-wrap" aria-hidden="true">
+        <div className="crescent-glow" />
+        <svg viewBox="0 0 100 100" className="crescent-svg">
+          <defs>
+            <linearGradient id="moonGradNight" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#fffdf2" />
+              <stop offset="55%" stopColor="#f8e3ae" />
+              <stop offset="100%" stopColor="#d9b778" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M66 12 A38 38 0 1 0 88 74 A30 30 0 1 1 66 12 Z"
+            fill="url(#moonGradNight)"
+          />
+        </svg>
       </div>
 
       {/* ===== Photorealistic 2-Frame Ring-Exchange Cinema Stage ===== */}

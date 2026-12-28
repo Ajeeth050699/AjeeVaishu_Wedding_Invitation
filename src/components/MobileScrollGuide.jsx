@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
+import { useLang } from '../context/LangContext';
 
-// Mobile/Tablet persistent animated scroll indicator (shown only on <= 820px).
-// - Circular gold progress ring fills continuously from top to end of the page.
-// - Animated downward chevron invites guests to keep scrolling through every section.
-// - Tapping smoothly advances to the next view (~75vh).
-// - At the very end of the page (>= 93%), smoothly flips to an upward arrow to return to the top.
+// Bottom-center animated realistic Hand Scroll Denoter for mobile & tablet users (<= 820px):
+// - Shows a compact, unobtrusive "Scroll" / "நகர்த்தவும்" tooltip directly above an AI-generated
+//   realistic hand gliding smoothly from bottom to top with a golden swipe trail & touch ripple.
+// - Also shows a thin golden progress line inside the tooltip pill.
+// - Stays visible through the whole site; flips to "↑ Top" / "↑ மேலே" at the end (>= 93%).
 export function MobileScrollGuide() {
+  const { t } = useLang();
   const [progress, setProgress] = useState(0);
   const [atEnd, setAtEnd] = useState(false);
 
@@ -34,60 +36,43 @@ export function MobileScrollGuide() {
     }
   };
 
-  const r = 19;
-  const circ = 2 * Math.PI * r;
-  const dashOffset = circ * (1 - progress);
-
   return (
     <button
       type="button"
-      className={`mobile-scroll-guide ${atEnd ? 'is-end' : ''}`}
+      className={`mobile-hand-guide ${atEnd ? 'is-end' : ''}`}
       onClick={handleTap}
-      aria-label={atEnd ? 'Scroll back to top' : 'Scroll down to next section'}
+      aria-label={atEnd ? t.gate.scrollTop : t.gate.scrollCue}
     >
-      <svg className="msg-ring" viewBox="0 0 44 44" aria-hidden="true">
-        <circle cx="22" cy="22" r={r} className="msg-track" />
-        <circle
-          cx="22"
-          cy="22"
-          r={r}
-          className="msg-fill"
-          style={{ strokeDasharray: circ, strokeDashoffset: dashOffset }}
-        />
-      </svg>
-
-      <span className="msg-icon" aria-hidden="true">
-        {atEnd ? (
-          <svg viewBox="0 0 20 20" width="16" height="16" fill="none">
-            <path
-              d="M10 15V5m0 0-4.5 4.5M10 5l4.5 4.5"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        ) : (
-          <svg viewBox="0 0 20 22" width="15" height="17" fill="none" className="msg-chevrons">
-            <path
-              className="msg-c1"
-              d="M5 4l5 5 5-5"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <path
-              className="msg-c2"
-              d="M5 11l5 5 5-5"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
+      {/* Compact floating Tooltip right on top of the realistic swiping hand */}
+      <span className="mhg-tooltip">
+        <span className="mhg-tip-text">
+          {atEnd ? `↑ ${t.gate.scrollTop}` : t.gate.scrollTip}
+        </span>
+        {!atEnd && (
+          <svg viewBox="0 0 12 8" width="7" height="5" fill="none" className="mhg-tip-chev" aria-hidden="true">
+            <path d="M1.5 1.5L6 6l4.5-4.5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         )}
+        <span className="mhg-progress-bar" aria-hidden="true">
+          <i style={{ transform: `scaleX(${progress})` }} />
+        </span>
       </span>
+
+      {/* Realistic AI-generated hand swiping bottom-to-top with golden touch trail & ripple */}
+      {!atEnd && (
+        <span className="mhg-hand-stage" aria-hidden="true">
+          <span className="mhg-track" />
+          <span className="mhg-ripple" />
+          <span className="mhg-touch-dot" />
+          <img
+            src="/assets/scroll-hand-real.png"
+            alt=""
+            className="mhg-hand-img"
+            decoding="async"
+            draggable="false"
+          />
+        </span>
+      )}
     </button>
   );
 }

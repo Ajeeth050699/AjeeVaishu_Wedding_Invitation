@@ -5625,3 +5625,8 @@ html[lang='ta'] .fairy-speech-bubble {
     justify-content: center;
   }
 }
+
+/* Matching companion portrait — keep crisp natural framing identical to groom side */
+.gate-right img {
+  object-position: center 18%;
+}

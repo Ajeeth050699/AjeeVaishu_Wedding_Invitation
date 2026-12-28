@@ -31,7 +31,7 @@ export const ASSETS = {
 
   // Opening Split Gate (Boy Left, Girl Right) + Cute Love Fairy Angel
   gateGroom: `${A}animatic-groom-royal-3d.jpg`,
-  gateBride: `${A}animatic-bride-royal-3d.jpg`,
+  gateBride: `${A}animatic-bride-royal-v2.jpg`,
   heroCenterBackdrop: `${A}animatic-mandapam-wide-3d.jpg`,
   loveFairy: `${A}love-fairy-angel.png`,
 

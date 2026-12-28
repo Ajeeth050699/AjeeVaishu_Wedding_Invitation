@@ -257,7 +257,7 @@ export const TRANSLATIONS = {
     loader: {
       kicker: 'திருமண அழைப்பிதழ்',
       namesA: 'ரா. அஜீத்',
-      namesB: 'Dr. ரா. வைஷ்ணவி',
+      namesB: 'Dr. ர. வைஷ்ணவி',
       hint: 'உங்களுக்கான அழகிய அழைப்பிதழ் தயாராகிறது…',
       tapMusic: 'இசையைத் தொடங்க திரையில் எங்கும் தட்டவும்',
     },
@@ -268,7 +268,7 @@ export const TRANSLATIONS = {
       groomRole: 'B.E. (Mech) · முதுநிலை மென்பொருள் பொறியாளர், Viva Tech Solutions, கனடா (Remote)',
       groomParents: 'திரு. சி. இராஜேந்திரன் (ஓய்வுபெற்ற CRPF) & திருமதி. ரா. இந்திரா',
       groomTown: 'திருத்தங்கல்',
-      brideFull: 'Dr. ரா. வைஷ்ணவி',
+      brideFull: 'Dr. ர. வைஷ்ணவி',
       brideRole: 'BHMS, Diploma Yoga · DMO, மகப்பேறு & மகளிர் நலத்துறை, அன்னை நர்சிங் ஹோம், சிவகாசி',
       brideParents: 'திரு. ப. ரவிச்சந்திரன் M.Sc., M.Ed., M.Phil., (ஓய்வுபெற்ற AHM) & திருமதி. ர. தேவிகா',
       brideTown: 'கல்லுப்பட்டி',
@@ -357,7 +357,7 @@ export const TRANSLATIONS = {
     },
     marquee: [
       'செல்வன் ரா. அஜீத் @ சரவணா',
-      'Dr. ரா. வைஷ்ணவி',
+      'Dr. ர. வைஷ்ணவி',
       '10 & 11 பிப்ரவரி 2027',
       'நின்றநாராயணப் பெருமாள் திருக்கோவில்',
       'ஏ.பி.எஸ். கல்யாண மண்டபம்',

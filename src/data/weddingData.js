@@ -51,7 +51,7 @@ export const ASSETS = {
   marriageLamps: `${A}event-muhurtham-lamps-3d.jpg`,
 
   // Families section
-  familyPortrait: `${A}couple-gallery.webp`,
+  familyPortrait: `${A}couple-family-pavilion.jpg`,
 
   // Curated 4 unique Gallery images (no duplicates, no invitation card)
   galleryGarden: `${A}animatic-couple-garden-3d.jpg`,

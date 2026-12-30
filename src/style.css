@@ -5918,3 +5918,141 @@ html[lang='ta'] .fairy-speech-bubble {
     animation: none !important;
   }
 }
+
+/* ==========================================================
+   Pixel-Perfect Centered A ♡ V Monogram Inside ALL Circles
+   (Fixes italic "V" overhang & mobile heart glyph overflow)
+   ========================================================== */
+
+.gate-seal,
+.gate-intro-badge,
+.fl-seal,
+.lc-seal,
+.finale-seal {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  font-style: normal !important;
+  line-height: 1 !important;
+  text-align: center !important;
+  overflow: hidden;
+}
+
+.gate-seal,
+.finale-seal {
+  display: flex !important;
+}
+
+.lc-seal {
+  display: flex !important;
+}
+
+.av-monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.07em;
+  line-height: 1;
+  white-space: nowrap;
+  font-family: var(--serif);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0;
+  transform: translateY(-0.02em);
+}
+
+.av-letter {
+  display: inline-block;
+  line-height: 1;
+  font-style: italic;
+}
+
+.av-letter.av-v {
+  /* Optical compensation for italic serif "V" right-slant so A & V look balanced inside circle */
+  margin-right: 0.06em;
+}
+
+.av-heart {
+  width: 0.56em;
+  height: 0.56em;
+  flex: 0 0 auto;
+  display: block;
+  transform: translateY(0.03em);
+}
+
+.av-heart-accent {
+  color: #7d1d44;
+}
+
+/* Guarantee comfortable inner breathing room on all mobile & small screens */
+.gate-intro-badge {
+  width: 60px;
+  height: 60px;
+  font-size: 20px;
+}
+
+.gate-seal {
+  width: clamp(54px, 8vh, 68px);
+  height: clamp(54px, 8vh, 68px);
+  font-size: clamp(18px, 2.7vh, 23px);
+}
+
+.fl-seal {
+  width: 82px;
+  height: 82px;
+  font-size: 25px;
+}
+
+.lc-seal {
+  width: 66px;
+  height: 66px;
+  font-size: 21px;
+}
+
+.finale-seal {
+  width: 66px;
+  height: 66px;
+  font-size: 21px;
+}
+
+@media (max-width: 680px) {
+  .gate-intro-badge {
+    width: 56px !important;
+    height: 56px !important;
+    font-size: 18px !important;
+  }
+
+  .gate-seal {
+    width: 52px !important;
+    height: 52px !important;
+    font-size: 17px !important;
+  }
+
+  .lc-seal {
+    width: 62px !important;
+    height: 62px !important;
+    font-size: 19px !important;
+  }
+
+  .finale-seal {
+    width: 60px !important;
+    height: 60px !important;
+    font-size: 19px !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .gate-intro-badge {
+    width: 54px !important;
+    height: 54px !important;
+    font-size: 17px !important;
+  }
+
+  .gate-seal {
+    width: 48px !important;
+    height: 48px !important;
+    font-size: 15.5px !important;
+  }
+}

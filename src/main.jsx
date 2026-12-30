@@ -716,7 +716,15 @@ function App() {
           <div className="finale-shade" aria-hidden="true" />
           <div className="finale-content reveal">
             <div className="eyebrow-light">{t.finale.eyebrow}</div>
-            <div className="finale-seal">A♡V</div>
+            <div className="finale-seal">
+              <span className="av-monogram" aria-label="A and V">
+                <span className="av-letter">A</span>
+                <svg className="av-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 20.5s-7.5-4.7-9.6-9.2C.9 8.1 2.7 4.5 6.4 4.5c2.2 0 3.9 1.2 5.6 3.1 1.7-1.9 3.4-3.1 5.6-3.1 3.7 0 5.5 3.6 4 6.8-2.1 4.5-9.6 9.2-9.6 9.2Z" />
+                </svg>
+                <span className="av-letter av-v">V</span>
+              </span>
+            </div>
             <h2 className="title-light">
               {t.finale.titleStart} <em>{t.finale.titleEm}</em>
             </h2>
